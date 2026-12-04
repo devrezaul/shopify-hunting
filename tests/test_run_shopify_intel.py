@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import importlib
+import logging
 import re
 from pathlib import Path
 
@@ -51,6 +52,23 @@ def test_run_once_awaits_hunting_cycle_and_does_not_create_task(monkeypatch):
     timestamp = called["hunting_cycle"]
     assert isinstance(timestamp, str)
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}", timestamp)
+
+
+def test_main_configures_stdout_logging(monkeypatch):
+    runner = _load_runner()
+    called = {"configured": False, "ran": False}
+
+    def fake_configure_stdout_logging() -> None:
+        called["configured"] = True
+
+    async def fake_run_once() -> None:
+        called["ran"] = True
+
+    monkeypatch.setattr(runner, "_configure_stdout_logging", fake_configure_stdout_logging, raising=False)
+    monkeypatch.setattr(runner, "run_once", fake_run_once)
+
+    assert runner.main() == 0
+    assert called == {"configured": True, "ran": True}
 
 
 def test_main_returns_zero_and_awaits_run_once(monkeypatch):

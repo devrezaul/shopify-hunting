@@ -81,6 +81,10 @@ NOTION_CLIENTS_HUNTING_DB: str = os.getenv("NOTION_CLIENTS_HUNTING_DB", "")
 NOTION_PROJECTS_DB: str = os.getenv("NOTION_PROJECTS_DB", "")
 NOTION_CLIENTS_DB: str = os.getenv("NOTION_CLIENTS_DB", "")
 
+# Shopify Intel
+SHOPIFY_REQUEST_TIMEOUT: int = int(os.getenv("SHOPIFY_REQUEST_TIMEOUT", "15"))
+SHOPIFY_FILTER_DAYS: int = int(os.getenv("SHOPIFY_FILTER_DAYS", "30"))
+
 USER_AGENTS: list[str] = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
